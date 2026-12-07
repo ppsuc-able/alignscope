@@ -1,0 +1,7 @@
+[
+  {"a":"ACGT","b":"ACGT","mode":"global","score":8,"pairs":[[0,0],[1,1],[2,2],[3,3]]},
+  {"a":"ACGT","b":"AGT","mode":"global","score":1,"pairs":[[0,0],[2,1],[3,2]]},
+  {"a":"TTACGG","b":"CCACAA","mode":"local","score":4,"pairs":[[2,2],[3,3]]},
+  {"a":"AAAA","b":"CCCC","mode":"local","score":0,"pairs":[]},
+  {"a":"R","b":"A","mode":"global","score":-0.5,"pairs":[[0,0]]}
+]

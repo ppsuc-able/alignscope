@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "source_method": "NCBI RefSeq accession.version and 1-based inclusive coordinates; fetch explicitly for local use",
+  "source_policy_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+  "note": "Metadata only. No biological sequence or alignment ground truth is bundled.",
+  "records": {
+    "hbb_1": {
+      "accession": "NM_000518.5",
+      "gene": "HBB",
+      "organism": "Homo sapiens",
+      "start": 51,
+      "stop": 230,
+      "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5"
+    },
+    "hbb_2": {
+      "accession": "NM_000518.5",
+      "gene": "HBB",
+      "organism": "Homo sapiens",
+      "start": 231,
+      "stop": 410,
+      "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5"
+    },
+    "hbd_1": {
+      "accession": "NM_000519.4",
+      "gene": "HBD",
+      "organism": "Homo sapiens",
+      "start": 51,
+      "stop": 230,
+      "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000519.4"
+    },
+    "hbd_2": {
+      "accession": "NM_000519.4",
+      "gene": "HBD",
+      "organism": "Homo sapiens",
+      "start": 231,
+      "stop": 410,
+      "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000519.4"
+    },
+    "mouse_1": {
+      "accession": "NM_008220.5",
+      "gene": "Hbb-bt",
+      "organism": "Mus musculus",
+      "start": 55,
+      "stop": 234,
+      "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_008220.5"
+    },
+    "mouse_2": {
+      "accession": "NM_008220.5",
+      "gene": "Hbb-bt",
+      "organism": "Mus musculus",
+      "start": 235,
+      "stop": 414,
+      "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_008220.5"
+    },
+    "actb_1": {
+      "accession": "NM_001101.5",
+      "gene": "ACTB",
+      "organism": "Homo sapiens",
+      "start": 85,
+      "stop": 264,
+      "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_001101.5"
+    }
+  },
+  "cases": [
+    {
+      "id": "hbb_hbd_1",
+      "title": "HBB / HBD · 编码区前段",
+      "group": "同种珠蛋白家族",
+      "question": "同一物种的相关基因，在不同评分下哪些配对保持不变？",
+      "a": "hbb_1",
+      "b": "hbd_1"
+    },
+    {
+      "id": "hbb_hbd_2",
+      "title": "HBB / HBD · 编码区后段",
+      "group": "同种珠蛋白家族",
+      "question": "另一个编码区窗口是否呈现类似的稳定性？",
+      "a": "hbb_2",
+      "b": "hbd_2"
+    },
+    {
+      "id": "hbb_mouse_1",
+      "title": "人 HBB / 鼠 Hbb-bt · 前段",
+      "group": "跨物种珠蛋白家族",
+      "question": "跨物种相关序列的参数敏感区域在哪些位置？",
+      "a": "hbb_1",
+      "b": "mouse_1"
+    },
+    {
+      "id": "hbb_mouse_2",
+      "title": "人 HBB / 鼠 Hbb-bt · 后段",
+      "group": "跨物种珠蛋白家族",
+      "question": "对另一个同长度窗口重复分析，是否得到相同解释？",
+      "a": "hbb_2",
+      "b": "mouse_2"
+    },
+    {
+      "id": "hbb_actb_1",
+      "title": "HBB / ACTB · 不相关基因对照",
+      "group": "对照案例",
+      "question": "方法会不会在不相关基因片段中也产生局部高分？",
+      "a": "hbb_1",
+      "b": "actb_1"
+    }
+  ]
+}

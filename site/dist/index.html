@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b2331">
+  <meta name="description" content="AlignScope：交互式 DNA 序列比对与参数稳定性分析实验台。">
+  <title>AlignScope · 序列比对稳定性实验台</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AlignScope 首页"><span class="brand-mark">A<span>·</span>S</span><span>AlignScope<small>序列分析实验台</small></span></a>
+      <nav aria-label="主导航"><a href="#overview">项目介绍</a><a href="#case-library">案例数据</a><a href="#workspace">实验台</a><a href="#evaluation">实验设计</a><a href="#sources">来源与局限</a></nav>
+      <span class="local-pill"><i></i> 浏览器本地计算</span>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="line"></span> BIOCOMPUTING / INTERACTIVE LAB</div>
+          <h1>看见序列比对中<br><em>不稳定的部分。</em></h1>
+          <p>一次最优比对只能回答“当前参数下是什么”。在这里，你可以改变打分、扫描邻近参数，并直接看到哪些碱基配对始终保留。</p>
+          <div class="intro-actions"><a class="primary-link" href="#workspace">开始分析</a><a class="subtle-link" href="#overview">查看项目介绍</a></div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-head"><span>POSITION STABILITY</span><span>01 / 09</span></div>
+          <div class="hero-sequence"><span>A</span><span>C</span><span>G</span><span>T</span><span>A</span><span>C</span><span>T</span><span>G</span><span>A</span><span>T</span></div>
+          <div class="hero-bars"><span style="height:72%"></span><span style="height:96%"></span><span style="height:96%"></span><span style="height:43%"></span><span style="height:92%"></span><span style="height:63%"></span><span style="height:88%"></span><span style="height:35%"></span><span style="height:96%"></span><span style="height:79%"></span></div>
+          <div class="hero-axis"><span>低稳定性</span><span>高稳定性</span></div>
+          <div class="hero-foot">示意图形 · 非实验结果</div>
+        </div>
+      </section>
+
+      <section class="overview-section" id="overview">
+        <div class="section-top"><div><div class="eyebrow dark">PROJECT OVERVIEW / 01</div><h2>为什么做 AlignScope？</h2><p>面向生物计算课程的可复现开源项目：把“最优比对”扩展为“结论对参数有多敏感”。</p></div></div>
+        <div class="overview-grid">
+          <article class="overview-feature"><span class="feature-tag">实际问题</span><h3>一个结果，可能对应多种解释</h3><p>更改错配和缺口罚分，最优路径可能改变。只展示单次比对时，研究者看不到哪些残基配对依赖参数选择。</p></article>
+          <article class="overview-feature"><span class="feature-tag">项目目标</span><h3>给每个配对一张“稳定性地图”</h3><p>自主实现仿射缺口动态规划，扫描明确的参数集合，按原始序列坐标统计每一对残基出现的频率，并保留可审计的配置。</p></article>
+          <article class="overview-feature"><span class="feature-tag">创新与定位</span><h3>补充解释层，不重复造数据库</h3><p>Biopython 用于最优得分交叉验证；BLAST 解决数据库检索。AlignScope 聚焦少量序列的参数敏感性、位置级可视化与复现实验。</p></article>
+        </div>
+        <div class="status-strip"><div><strong>已实现</strong><span>浏览器交互、Python DNA 核心、模拟评测命令及两端基础测试</span></div><div><strong>下一阶段</strong><span>扩大跨实现验证、处理并列路径及完成正式论文实验</span></div><div><strong>论文主线</strong><span>需求分析 → 算法设计 → 软件实现 → 对比实验 → 局限讨论</span></div></div>
+      </section>
+
+      <section class="case-section" id="case-library">
+        <div class="section-top"><div><div class="eyebrow dark">EVIDENCE / 02</div><h2>可追溯的序列案例库</h2><p>选取短编码区片段作交互对比。公开清单只记录来源版本、1 基坐标和五组对比说明；序列需在本地显式获取。</p></div><div class="case-stats"><strong id="record-count">—</strong><span>来源条目</span><strong id="case-count">—</strong><span>对比案例</span></div></div>
+        <div class="case-notice" id="case-status" role="status" aria-live="polite">正在加载来源目录…</div>
+        <div class="case-grid" id="case-cards"></div>
+        <div class="case-bottom"><div><strong>这些数据能说明什么？</strong><p>案例覆盖同种珠蛋白家族、跨物种相关序列和不相关基因对照。它们用于展示参数敏感性；五个案例不构成统计代表性样本，也没有逐位金标准。</p></div><button type="button" id="run-library" disabled>运行全部案例（当前评分）</button></div>
+        <div class="panel library-results" id="library-results" hidden><div class="panel-head"><div><span class="panel-kicker">ON-DEMAND COMPARISON</span><h3>案例库实时计算结果</h3></div><button type="button" id="export-library" disabled>导出案例汇总 CSV</button></div><div class="table-wrap"><table><thead><tr><th>案例</th><th>来源分组</th><th>参考得分</th><th>配对数</th><th>稳定度</th></tr></thead><tbody id="library-rows"></tbody></table></div><p class="figure-note">所有值都由当前浏览器、当前评分规则实时生成；对照之间的原始得分不宜直接比较。默认使用 ±1 扫描。</p></div>
+      </section>
+
+      <section class="workspace" id="workspace">
+        <div class="section-top"><div><div class="eyebrow dark">WORKSPACE / 03</div><h2>交互实验台</h2><p>导入 FASTA 或生成模拟序列，观察参考路径的变化；本地获取 RefSeq 后也可运行案例。</p></div><span class="badge">DNA · IUPAC</span></div>
+        <div class="lab-grid">
+          <aside class="panel controls">
+            <div class="panel-head"><div><span class="panel-kicker">INPUT</span><h3>序列与参数</h3></div><button class="text-btn" type="button" id="simulate">生成模拟数据</button></div>
+            <label class="input-label" for="seq-a">序列 A <span>参考序列</span></label>
+            <textarea id="seq-a" spellcheck="false" aria-describedby="sequence-help"></textarea>
+            <label class="file-action" for="file-a">导入序列 A 的 FASTA 文件</label><input class="visually-hidden" id="file-a" type="file" accept=".fa,.fasta,.fna,.txt,text/plain">
+            <label class="input-label" for="seq-b">序列 B <span>待比较序列</span></label>
+            <textarea id="seq-b" spellcheck="false" aria-describedby="sequence-help"></textarea>
+            <label class="file-action" for="file-b">导入序列 B 的 FASTA 文件</label><input class="visually-hidden" id="file-b" type="file" accept=".fa,.fasta,.fna,.txt,text/plain">
+            <p class="field-note" id="sequence-help">支持纯序列或单条 FASTA；每条最多 240 nt。所有计算仅在当前浏览器进行。</p>
+            <div class="form-grid">
+              <label>比对模式<select id="mode"><option value="global">全局比对</option><option value="local">局部比对</option></select></label>
+              <label>匹配得分<input id="match" type="number" value="2" min="0" max="20" step="1"></label>
+              <label>错配得分<input id="mismatch" type="number" value="-3" min="-20" max="0" step="1"></label>
+              <label>缺口开启<input id="gap-open" type="number" value="-5" min="-20" max="0" step="1"></label>
+              <label>缺口延伸<input id="gap-extend" type="number" value="-1" min="-20" max="0" step="1"></label>
+              <label>模拟随机种子<input id="seed" type="number" value="20261127" min="1" max="4294967295" step="1"></label>
+              <label>扫描半径<select id="radius"><option value="1">±1（最多 9 组）</option><option value="2">±2（最多 25 组）</option></select></label>
+            </div>
+            <div class="scan-note"><span class="scan-icon">✳</span><div><strong>可调整的邻近参数扫描</strong><p>错配得分与缺口开启分别在当前值的 ±1 或 ±2 范围扫描；匹配和缺口延伸保持不变。仅保留非正的有效组合。</p></div></div>
+            <button class="run-btn" type="button" id="run">运行分析 <span>ENTER</span></button>
+            <div class="message" id="message" role="status" aria-live="polite"></div>
+          </aside>
+
+          <div class="result-column">
+            <section class="panel result-panel" aria-labelledby="result-title">
+              <div class="panel-head"><div><span class="panel-kicker">RESULT</span><h3 id="result-title">本次比对概览</h3></div><div class="export-actions"><button type="button" id="export-json" disabled>JSON</button><button type="button" id="export-csv" disabled>CSV</button><button type="button" id="export-md" disabled>导师摘要</button></div></div>
+              <div class="metric-grid"><div class="metric"><span>参考比对得分</span><strong id="metric-score">—</strong><small>由当前评分规则计算</small></div><div class="metric"><span>配对稳定度</span><strong id="metric-stability">—</strong><small>参考配对的平均出现频率</small></div><div class="metric"><span>参考配对数</span><strong id="metric-pairs">—</strong><small>不包含缺口位置</small></div><div class="metric"><span>有效参数组合</span><strong id="metric-configs">—</strong><small>固定的局部邻域</small></div></div>
+              <p class="result-meta" id="result-meta">运行分析后在这里查看结果。</p><p class="dataset-meta" id="dataset-meta">数据类型与来源将在这里显示。</p>
+            </section>
+            <section class="panel alignment-panel" aria-labelledby="alignment-title"><div class="panel-head"><div><span class="panel-kicker">ALIGNMENT</span><h3 id="alignment-title">参考比对与位置稳定性</h3></div><span class="legend"><i></i> 颜色越深，参数间越稳定</span></div><div id="alignment" class="alignment"><p class="empty">等待输入序列…</p></div></section>
+            <section class="panel matrix-panel" aria-labelledby="matrix-title"><div class="panel-head"><div><span class="panel-kicker">PAIR MAP</span><h3 id="matrix-title">残基配对频率图</h3></div><span class="small-label">横轴 B · 纵轴 A</span></div><div class="plot-wrap"><canvas id="pair-canvas" width="920" height="300" role="img" aria-label="序列 A 与 B 的配对频率矩阵"></canvas></div><p class="figure-note" id="plot-note">扫描后将显示所有出现过的配对。</p></section>
+            <section class="panel sensitivity-panel" aria-labelledby="sensitivity-title"><div class="panel-head"><div><span class="panel-kicker">SENSITIVITY</span><h3 id="sensitivity-title">参数敏感性对照</h3></div><span class="small-label">与参考路径比较</span></div><div class="table-wrap"><table><thead><tr><th>错配</th><th>缺口开启</th><th>最优得分</th><th>配对数</th><th>配对集合 Jaccard</th></tr></thead><tbody id="scan-rows"><tr><td colspan="5">运行分析后显示参数组合。</td></tr></tbody></table></div><p class="figure-note">不同评分参数下的最优得分不直接比较；Jaccard 只衡量配对集合的重合程度。</p><div class="unstable"><strong>参考路径中变化较大的位置</strong><div id="unstable-pairs">运行分析后显示。</div></div></section>
+          </div>
+        </div>
+      </section>
+
+      <section class="method-section" id="method"><div class="section-top"><div><div class="eyebrow dark">METHOD / 04</div><h2>从比对路径到稳定性</h2></div></div><div class="method-grid"><article><span>01</span><h3>仿射缺口比对</h3><p>浏览器内使用三状态动态规划计算全局或局部最优比对。长度为 k 的缺口得分为开启罚分加 (k−1) 倍延伸罚分。</p></article><article><span>02</span><h3>参数邻域扫描</h3><p>在错配得分和缺口开启罚分的邻域内重复比对，按原始序列索引统计每一对残基出现的次数。</p></article><article><span>03</span><h3>位置级解释</h3><p>将出现频率映射到参考比对。高频表示在所选参数网格中更稳定，不等于生物学正确率或统计置信度。</p></article></div></section>
+
+      <section class="evaluation-section" id="evaluation"><div class="section-top"><div><div class="eyebrow dark">EVALUATION PLAN / 05</div><h2>论文如何验证它？</h2><p>已完成短序列得分交叉核对、两组探索性模拟和四组留出种子模拟；真实样本验证及性能研究仍待完成。</p></div></div><div class="evaluation-grid"><article><h3>正确性验证</h3><p>已用独立路径枚举核对极短序列，并在可比较配置下与 Biopython <code>PairwiseAligner</code> 核对 200 组随机短序列及 5 组缓存 RefSeq 案例的最优得分；低缺口罚分下存在模型差异。</p><span>证据：测试用例、得分对照表</span></article><article><h3>敏感性实验</h3><p>在固定网格中比较残基配对频率和参考路径稳定度。改变网格范围，检查结论是否依赖参数选取，并展示变化最大的区域。</p><span>证据：频率图、Jaccard 表、失败案例</span></article><article><h3>模拟与真实案例</h3><p>模拟替换、插入和删除并保留事件记录；公开网站列出五个 RefSeq 对比方案；在本地显式获取片段后才能运行，且没有逐位金标准。Python 已实现带固定种子的模拟评测命令，正式多条件实验尚待完成。</p><span>证据：生成脚本、随机种子、accession 与坐标</span></article><article><h3>性能与局限</h3><p>报告序列长度、网格规模、运行环境和实际耗时。讨论多最优路径、参数先验及模拟数据与真实测序数据的差异。</p><span>证据：原始运行日志、复杂度分析</span></article></div><div class="validation-summary"><h3>探索性模拟记录</h3><p>每组 20 个固定种子；以下是模拟映射的逐种子均值，不是生物学独立样本或方法优越性证明。高编辑率组有 20/20 个案例检测到回溯并列。</p><div class="validation-table-wrap"><table><thead><tr><th>模拟条件</th><th>参考稳定度</th><th>单次 precision / recall</th><th>保留配对 precision / recall</th><th>保留比例</th></tr></thead><tbody><tr><td>120 nt · 低编辑率</td><td>1.000</td><td>0.990 / 0.991</td><td>0.990 / 0.991</td><td>1.000</td></tr><tr><td>80 nt · 高编辑率</td><td>0.984</td><td>0.840 / 0.864</td><td>0.847 / 0.837</td><td>0.960</td></tr></tbody></table></div><p><a href="data/validation_overview.csv" download>下载原始汇总 CSV</a> · 保留配对仅来自参考路径，precision 略升的同时 recall 下降。</p></div><div class="validation-summary"><h3>留出种子模拟验证</h3><p>事先写定四组条件后运行，每组 20 个新模拟种子；下表为逐种子均值。这不是外部预注册，也不是生物学独立样本。筛选的 precision 与 recall 须一起看。</p><div class="validation-table-wrap"><table><thead><tr><th>模拟条件</th><th>参考稳定度</th><th>单次 precision / recall</th><th>保留配对 precision / recall</th><th>保留比例</th></tr></thead><tbody><tr><td>80 nt · 低编辑率</td><td>0.999</td><td>0.996 / 0.996</td><td>0.996 / 0.994</td><td>0.997</td></tr><tr><td>80 nt · 高编辑率</td><td>0.985</td><td>0.837 / 0.860</td><td>0.848 / 0.839</td><td>0.962</td></tr><tr><td>160 nt · 低编辑率</td><td>1.000*</td><td>0.991 / 0.992</td><td>0.992 / 0.991</td><td>0.998</td></tr><tr><td>160 nt · 高编辑率</td><td>0.981</td><td>0.847 / 0.868</td><td>0.868 / 0.851</td><td>0.957</td></tr></tbody></table></div><p>* 三位小数四舍五入；原始均值为 0.999525。<a href="data/holdout_overview.csv" download>下载原始汇总 CSV</a>。高编辑率组的平均 precision 上升，同时 recall 下降。</p></div></section>
+
+      <section class="source-section" id="sources"><div><div class="eyebrow dark">TRANSPARENCY / 06</div><h2>数据来源与使用边界</h2></div><div class="source-copy"><p>默认数据由固定种子在浏览器内模拟生成，可重复得到相同序列。导入的 FASTA 文件只在浏览器本地读取，序列不会上传。公开网页只保存七个 NCBI RefSeq 片段的版本号、坐标和五组对比说明，不包含真实序列。运行本地获取脚本后，网站可读取本机缓存来计算案例。</p><p>来源记录包括 <a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5" target="_blank" rel="noopener noreferrer">人类 HBB</a>、<a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_000519.4" target="_blank" rel="noopener noreferrer">人类 HBD</a>、<a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_008220.5" target="_blank" rel="noopener noreferrer">小鼠 Hbb-bt</a> 和 <a href="https://www.ncbi.nlm.nih.gov/nuccore/NM_001101.5" target="_blank" rel="noopener noreferrer">人类 ACTB</a>。片段位置见案例卡片及 <a href="data/cases.json">数据清单 JSON</a>。NCBI <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/" target="_blank" rel="noopener noreferrer">数据使用政策</a>说明其分子数据库本身不施加使用或分发限制，但也不替提交者转让可能存在的权利。</p><p>Biopython 的 <a href="https://biopython.org/docs/latest/Tutorial/chapter_pairwise.html" target="_blank" rel="noopener noreferrer">官方文档</a>用于定义已完成的短序列得分对照；模型不允许相邻反向缺口，因此部分参数配置不能直接对比。网站数据案例只展示参数敏感性，不等于方法准确率验证。Python DNA 核心与模拟基准命令已实现；Biopython 短序列得分对照已完成，正式论文实验尚未完成。AI 已辅助选题、文档、网页与 Python 代码实现，正式成果需由项目作者核验。</p></div></section>
+    </main>
+    <footer><span>AlignScope · Bio-computing course project</span><span>© 2026 hongyuhao · 计算演示</span></footer>
+  </div>
+</body>
+</html>

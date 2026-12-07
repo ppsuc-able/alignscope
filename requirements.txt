@@ -1,0 +1,2 @@
+# 可选测试依赖；Python 核心与 unittest 测试仅需标准库。
+pytest==8.4.2

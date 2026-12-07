@@ -1,0 +1,133 @@
+{
+  "kind": "fixed held-out-seed synthetic validation; not biological samples or external preregistration",
+  "protocol": "docs/holdout_protocol.md",
+  "python": "3.13.18",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "alignscope": "0.1.0",
+  "grid_sha256": "1788209fe3f18f2d03ea79fbf931d9343cd2fa58529cecfab1bc492ce8d720a7",
+  "threshold": 0.8,
+  "repeats": 20,
+  "scenarios": [
+    {
+      "name": "short_low",
+      "length": 80,
+      "sub": 0.04,
+      "ins": 0.01,
+      "deletion": 0.01,
+      "first_seed": 20270001
+    },
+    {
+      "name": "short_high",
+      "length": 80,
+      "sub": 0.12,
+      "ins": 0.08,
+      "deletion": 0.08,
+      "first_seed": 20270101
+    },
+    {
+      "name": "long_low",
+      "length": 160,
+      "sub": 0.04,
+      "ins": 0.01,
+      "deletion": 0.01,
+      "first_seed": 20270201
+    },
+    {
+      "name": "long_high",
+      "length": 160,
+      "sub": 0.12,
+      "ins": 0.08,
+      "deletion": 0.08,
+      "first_seed": 20270301
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "short_low",
+      "count": 20,
+      "traceback_tie_cases": 6,
+      "mean_reference_stability": 0.999367088607595,
+      "defined_reference_stability": 20,
+      "mean_baseline_precision": 0.9962104430379746,
+      "defined_baseline_precision": 20,
+      "mean_baseline_recall": 0.9962104430379746,
+      "defined_baseline_recall": 20,
+      "mean_stable_precision": 0.9962104430379746,
+      "defined_stable_precision": 20,
+      "mean_stable_recall": 0.9936787974683543,
+      "defined_stable_recall": 20,
+      "mean_retained_fraction": 0.9974683544303797,
+      "defined_retained_fraction": 20
+    },
+    {
+      "scenario": "short_high",
+      "count": 20,
+      "traceback_tie_cases": 20,
+      "mean_reference_stability": 0.9852749921940795,
+      "defined_reference_stability": 20,
+      "mean_baseline_precision": 0.8365124594267161,
+      "defined_baseline_precision": 20,
+      "mean_baseline_recall": 0.8603434357764053,
+      "defined_baseline_recall": 20,
+      "mean_stable_precision": 0.8483129142490707,
+      "defined_stable_precision": 20,
+      "mean_stable_recall": 0.8392322953283307,
+      "defined_stable_recall": 20,
+      "mean_retained_fraction": 0.9621648730212093,
+      "defined_retained_fraction": 20
+    },
+    {
+      "scenario": "long_low",
+      "count": 20,
+      "traceback_tie_cases": 12,
+      "mean_reference_stability": 0.9995253164556962,
+      "defined_reference_stability": 20,
+      "mean_baseline_precision": 0.9911486082037184,
+      "defined_baseline_precision": 20,
+      "mean_baseline_recall": 0.9917697022647008,
+      "defined_baseline_recall": 20,
+      "mean_stable_precision": 0.992048008603452,
+      "defined_stable_precision": 20,
+      "mean_stable_recall": 0.9908203351760934,
+      "defined_stable_recall": 20,
+      "mean_retained_fraction": 0.9981012658227849,
+      "defined_retained_fraction": 20
+    },
+    {
+      "scenario": "long_high",
+      "count": 20,
+      "traceback_tie_cases": 20,
+      "mean_reference_stability": 0.9808623063531867,
+      "defined_reference_stability": 20,
+      "mean_baseline_precision": 0.847064659646452,
+      "defined_baseline_precision": 20,
+      "mean_baseline_recall": 0.867840091806098,
+      "defined_baseline_recall": 20,
+      "mean_stable_precision": 0.8679541501556614,
+      "defined_stable_precision": 20,
+      "mean_stable_recall": 0.8513407952912171,
+      "defined_stable_recall": 20,
+      "mean_retained_fraction": 0.9571956913646101,
+      "defined_retained_fraction": 20
+    }
+  ],
+  "output_sha256": {
+    "short_low": {
+      "runs.csv": "8fddc6a02000f23f0656e2c10e6d21fd6db323b2f59bd639289ffaeaef4d9b17",
+      "summary.json": "211d8691a16483af4c75c0b8fef9754e48debda7953f2b3824628a6a0d492db0"
+    },
+    "short_high": {
+      "runs.csv": "99cdc79be0a4458be991fb0748782e4a0cdcdd0dd26ded06c96d0a234654166d",
+      "summary.json": "82ad7b274742c227b3f976e14ebdbd79ffedda71ad2d9242abc88deb5ba55ebb"
+    },
+    "long_low": {
+      "runs.csv": "b5a08f3735ce59b96751da66bbf453b34cd7a398533962fa57935dfbe50025ba",
+      "summary.json": "caeaddda1ab79175958ba50d3cfacb5fd632a43c204b5d93d4b60afb772b01a5"
+    },
+    "long_high": {
+      "runs.csv": "3e514d3b666bcfdf742470ba5ce7377dc6cbfa13cfe60c5d89d8afe2dafa75b2",
+      "summary.json": "e5edde3451211e778602970ae77c24c952c2fb75078eb940c060d95d648ce427"
+    }
+  },
+  "metric_note": "Means exclude undefined values; stable pairs are a filtered subset of the reference path; tie flag is traceback-local"
+}

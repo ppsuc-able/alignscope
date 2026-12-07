@@ -1,0 +1,9 @@
+{
+  "mode": "global",
+  "alphabet": "dna",
+  "match": [2],
+  "mismatch": [-2, -3],
+  "gap_open": [-4, -5],
+  "gap_extend": [-1, -2],
+  "max_combinations": 32
+}

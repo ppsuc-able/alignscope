@@ -1,0 +1,3 @@
+# Optional independent score oracle, tested with the Python 3.10-3.13 CI matrix.
+biopython==1.88
+numpy==2.2.6

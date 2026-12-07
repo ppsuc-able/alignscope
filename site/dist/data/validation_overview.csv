@@ -1,0 +1,3 @@
+scenario,case_count,traceback_tie_cases,mean_reference_stability,defined_reference_stability,mean_baseline_precision,defined_baseline_precision,mean_baseline_recall,defined_baseline_recall,mean_stable_precision,defined_stable_precision,mean_stable_recall,defined_stable_recall,mean_retained_fraction,defined_retained_fraction
+low_edit,20,11,1.0,20,0.9902891140773147,20,0.9911224443148031,20,0.9902891140773147,20,0.9911224443148031,20,1.0,20
+high_edit,20,20,0.9839604041643515,20,0.8396815963506103,20,0.8638266554999131,20,0.8473883710531247,20,0.8369372608727346,20,0.9598609159924949,20
